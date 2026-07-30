@@ -42,6 +42,16 @@ const equipe = [
     texto: 'Atendimento ao residente e também aos familiares.',
   },
 ];
+
+// Cores vibrantes para cada membro da equipe para combinar com a secao de servicos
+const cores = [
+  'bg-blue-100 text-blue-700 group-hover:bg-blue-600',
+  'bg-teal-100 text-teal-700 group-hover:bg-teal-500',
+  'bg-orange-100 text-orange-700 group-hover:bg-orange-500',
+  'bg-pink-100 text-pink-700 group-hover:bg-pink-500',
+  'bg-green-100 text-green-700 group-hover:bg-green-600',
+  'bg-purple-100 text-purple-700 group-hover:bg-purple-600'
+];
 ---
 
 <BaseLayout
@@ -120,19 +130,22 @@ const equipe = [
 
       <ul class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
-          equipe.map((membro) => (
-            <li class="flex gap-4 rounded-2xl border border-borda bg-white p-6">
-              <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-verde-suave text-verde">
-                <Icone nome={membro.icone} class="size-6" />
-              </div>
-              <div>
-                <h3 class="font-titulo text-lg">{membro.titulo}</h3>
-                <p class="mt-1 text-[0.9rem] leading-relaxed text-suave">
-                  {membro.texto}
-                </p>
-              </div>
-            </li>
-          ))
+          equipe.map((membro, i) => {
+            const cor = cores[i % cores.length];
+            return (
+              <li class="group flex gap-4 rounded-2xl border border-borda bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-transparent">
+                <div class={`flex size-12 shrink-0 items-center justify-center rounded-xl transition-all duration-500 group-hover:text-white group-hover:shadow-md ${cor}`}>
+                  <Icone nome={membro.icone} class="size-6 transition-transform duration-500 group-hover:scale-125 group-hover:rotate-6" />
+                </div>
+                <div>
+                  <h3 class="font-titulo text-lg transition-colors duration-300 group-hover:text-[var(--color-verde-escuro)]">{membro.titulo}</h3>
+                  <p class="mt-1 text-[0.9rem] leading-relaxed text-suave">
+                    {membro.texto}
+                  </p>
+                </div>
+              </li>
+            );
+          })
         }
       </ul>
     </div>
