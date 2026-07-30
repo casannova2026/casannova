@@ -1,0 +1,89 @@
+---
+import { site, contato, endereco, redes } from '../data/site';
+
+/**
+ * Meta tags, Open Graph e JSON-LD.
+ *
+ * Nao existe meta noindex em lugar nenhum deste site — a pagina de manutencao
+ * tinha uma, e era ela que impedia o Google de indexar o dominio.
+ */
+interface Props {
+  titulo: string;
+  descricao: string;
+  /** Caminho da pagina. Normalizado para terminar em barra. */
+  caminho: string;
+  imagem?: string;
+  /**
+   * A 404 e servida como arquivo, nao como diretorio: nao tem URL canonica
+   * propria e nao deve declarar uma.
+   */
+  canonico?: boolean;
+}
+
+const {
+  titulo,
+  descricao,
+  caminho,
+  imagem = '/img/og-image.png',
+  canonico = true,
+} = Astro.props;
+
+// Astro.site vem de `site` no astro.config.mjs.
+const base = Astro.site?.href.replace(/\/$/, '') ?? site.url;
+
+// Sempre com barra final, para casar com o sitemap e com o que o Pages serve.
+const caminhoNormalizado =
+  caminho === '/' ? '/' : `${caminho.replace(/\/+$/, '')}/`;
+const canonical = `${base}${caminhoNormalizado}`;
+const imagemAbsoluta = `${base}${imagem}`;
+
+const tituloCompleto =
+  caminho === '/' ? `${site.nome} — Cuiabá/MT` : `${titulo} — ${site.nome}`;
+
+/**
+ * schema.org/NursingHome descreve exatamente este tipo de estabelecimento.
+ * Ajuda o Google a entender que é um negócio local com endereço e telefone.
+ */
+const dadosEstruturados = {
+  '@context': 'https://schema.org',
+  '@type': 'NursingHome',
+  name: site.nome,
+  description: site.descricao,
+  url: base,
+  telephone: contato.telefoneLink,
+  email: contato.email,
+  image: imagemAbsoluta,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${endereco.logradouro}, ${endereco.bairro}`,
+    addressLocality: endereco.cidade,
+    addressRegion: endereco.estado,
+    postalCode: endereco.cep,
+    addressCountry: endereco.pais,
+  },
+  areaServed: {
+    '@type': 'City',
+    name: `${endereco.cidade} - ${endereco.estado}`,
+  },
+  sameAs: redes.map((r) => r.url),
+};
+---
+
+<title>{tituloCompleto}</title>
+<meta name="description" content={descricao} />
+{canonico && <link rel="canonical" href={canonical} />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.nome} />
+<meta property="og:title" content={tituloCompleto} />
+<meta property="og:description" content={descricao} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imagemAbsoluta} />
+<meta property="og:locale" content="pt_BR" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={tituloCompleto} />
+<meta name="twitter:description" content={descricao} />
+<meta name="twitter:image" content={imagemAbsoluta} />
+
+<script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />

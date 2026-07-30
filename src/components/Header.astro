@@ -1,0 +1,144 @@
+---
+import { navegacao, whatsappCom } from '../data/site';
+import Icone from './Icone.astro';
+
+/**
+ * Header fixo. O botao de WhatsApp fica sempre visivel no desktop; no celular
+ * essa funcao e da BarraContatoMobile, para nao competir com o menu.
+ *
+ * O menu mobile usa <details>/<summary> — abre e fecha sem uma linha de
+ * JavaScript, e continua funcionando se algum script falhar.
+ */
+/** Compara ignorando a barra final, para funcionar em dev e no Pages. */
+function normaliza(caminho: string): string {
+  return caminho.replace(/\/+$/, '') || '/';
+}
+
+const caminhoAtual = normaliza(Astro.url.pathname);
+
+function ativo(href: string): boolean {
+  return caminhoAtual === normaliza(href);
+}
+
+const zap = whatsappCom(
+  'Olá! Vi o site do Casannova e gostaria de mais informações.',
+);
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-borda bg-areia/95 backdrop-blur-sm"
+>
+  <div class="container-site flex items-center justify-between gap-4 py-3">
+    <a
+      href="/"
+      class="flex shrink-0 items-center"
+      aria-label="Casannova Residencial Geriátrico — página inicial"
+    >
+      <!-- mix-blend-multiply dissolve o fundo acinzentado do PNG, que nao e
+           transparente, contra o fundo areia da pagina. -->
+      <img
+        src="/img/logo-casannova.png"
+        alt="Casannova Residencial Geriátrico"
+        width="260"
+        height="60"
+        class="h-10 w-auto mix-blend-multiply md:h-12"
+      />
+    </a>
+
+    <!-- Navegação desktop -->
+    <nav aria-label="Navegação principal" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {
+          navegacao.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={ativo(item.href) ? 'page' : undefined}
+                class:list={[
+                  'block rounded-lg px-3 py-2 text-[0.95rem] font-medium transition-colors',
+                  ativo(item.href)
+                    ? 'bg-verde-suave text-verde-escuro'
+                    : 'text-texto hover:bg-verde-suave/60 hover:text-verde-escuro',
+                ]}
+              >
+                {item.titulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a
+      href={zap}
+      target="_blank"
+      rel="noopener"
+      class="hidden shrink-0 items-center gap-2 rounded-xl bg-verde px-4 py-2.5 font-semibold text-white transition-colors hover:bg-verde-escuro md:inline-flex"
+    >
+      <Icone nome="telefone" class="size-5" />
+      Fale conosco
+    </a>
+
+    <!-- Navegação mobile: sem JavaScript -->
+    <details class="group relative md:hidden">
+      <summary
+        class="flex size-12 cursor-pointer items-center justify-center rounded-xl border border-borda bg-white text-verde-escuro [&::-webkit-details-marker]:hidden"
+        aria-label="Abrir menu"
+      >
+        <svg
+          class="size-6 group-open:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg
+          class="hidden size-6 group-open:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </summary>
+
+      <!-- `hidden group-open:block` e obrigatorio, nao redundante: um filho de
+           <details> com position:absolute escapa do mecanismo do navegador que
+           oculta o conteudo fechado. Sem isso o painel continua no layout com
+           tamanho real, e os links seguem focaveis pelo teclado e visiveis para
+           leitores de tela mesmo com o menu fechado. -->
+      <nav
+        aria-label="Navegação principal"
+        class="absolute right-0 top-[calc(100%+0.75rem)] hidden w-64 rounded-2xl border border-borda bg-white p-2 shadow-xl group-open:block"
+      >
+        <ul>
+          {
+            navegacao.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={ativo(item.href) ? 'page' : undefined}
+                  class:list={[
+                    'block rounded-xl px-4 py-3 text-base font-medium',
+                    ativo(item.href)
+                      ? 'bg-verde-suave text-verde-escuro'
+                      : 'text-texto',
+                  ]}
+                >
+                  {item.titulo}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

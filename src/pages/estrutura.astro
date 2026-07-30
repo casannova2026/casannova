@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+import Galeria from '../components/Galeria.astro';
+import SecaoCTA from '../components/SecaoCTA.astro';
+import Icone from '../components/Icone.astro';
+import { galeria } from '../data/galeria';
+
+const cuidados = [
+  'Circulação pensada para quem usa bengala, andador ou cadeira de rodas',
+  'Áreas comuns monitoradas por câmeras',
+  'Quartos individuais e compartilhados',
+  'Piscina aquecida para as sessões de hidroterapia',
+];
+---
+
+<BaseLayout
+  titulo="Estrutura"
+  descricao="Conheça os ambientes do Casannova: quartos, refeitório, sala de convivência, espaço de fisioterapia, piscina aquecida e área externa, em Cuiabá/MT."
+  caminho="/estrutura"
+>
+  <section class="border-b border-borda bg-verde-suave py-14 md:py-20">
+    <div class="container-site">
+      <TituloSecao
+        nivel="h1"
+        chapeu="Estrutura"
+        titulo="Os ambientes da casa"
+        texto="Um residencial precisa funcionar como moradia, não como enfermaria. Cada ambiente foi pensado para circulação segura e convivência."
+      />
+    </div>
+  </section>
+
+  <section class="container-site py-16 md:py-20">
+    <Galeria itens={galeria} />
+
+    <ul class="mt-14 grid gap-4 border-t border-borda pt-10 sm:grid-cols-2">
+      {
+        cuidados.map((item) => (
+          <li class="flex items-start gap-3">
+            <Icone nome="check" class="mt-1 size-5 shrink-0 text-verde" />
+            <span class="text-[0.98rem] text-suave">{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <SecaoCTA
+    titulo="Agende uma visita presencial"
+    texto="Fotos ajudam, mas nada substitui conhecer a casa pessoalmente. Marque um horário e venha ver a estrutura com calma."
+    mensagem="Olá! Gostaria de agendar uma visita para conhecer a estrutura do Casannova."
+  />
+</BaseLayout>

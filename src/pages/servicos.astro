@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+import CardServico from '../components/CardServico.astro';
+import SecaoCTA from '../components/SecaoCTA.astro';
+import { categorias, servicosPorCategoria } from '../data/servicos';
+import type { CategoriaId } from '../data/servicos';
+
+/**
+ * Pagina unica, categorizada — em vez das 12 subpaginas do site antigo, que
+ * eram quase vazias e so diluiam a relevancia do dominio.
+ */
+const ordem: CategoriaId[] = [
+  'saude',
+  'alimentacao',
+  'bem-estar',
+  'conveniencia',
+];
+---
+
+<BaseLayout
+  titulo="Serviços"
+  descricao="Enfermagem 24h, visita médica 3x por semana, fisioterapia 5x por semana, hidroterapia, 6 refeições diárias e mais. Veja tudo que está incluso no Casannova."
+  caminho="/servicos"
+>
+  <section class="border-b border-borda bg-verde-suave py-14 md:py-20">
+    <div class="container-site">
+      <TituloSecao
+        nivel="h1"
+        chapeu="Serviços"
+        titulo="O que está incluso"
+        texto="Todos os serviços abaixo fazem parte da rotina do residencial — não são opcionais nem cobrados à parte."
+      />
+    </div>
+  </section>
+
+  <div class="container-site py-16 md:py-20">
+    {
+      ordem.map((id, indice) => {
+        const categoria = categorias[id];
+        const itens = servicosPorCategoria(id);
+
+        return (
+          <section
+            id={id}
+            class:list={[
+              'scroll-mt-28',
+              indice > 0 && 'mt-16 border-t border-borda pt-16 md:mt-20 md:pt-20',
+            ]}
+          >
+            <TituloSecao titulo={categoria.titulo} texto={categoria.resumo} />
+
+            <ul class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {itens.map((servico) => (
+                <CardServico servico={servico} />
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <SecaoCTA
+    titulo="Ficou alguma dúvida?"
+    texto="Cada residente tem necessidades diferentes. Fale com a nossa equipe para entender qual acompanhamento faz sentido no caso do seu familiar."
+    mensagem="Olá! Gostaria de tirar dúvidas sobre os serviços do Casannova."
+  />
+</BaseLayout>

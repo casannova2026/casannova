@@ -1,0 +1,85 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Icone from './Icone.astro';
+
+/**
+ * Imagem trocavel pelo dono do site — ou placeholder, enquanto o arquivo
+ * nao existir.
+ *
+ * A checagem acontece em tempo de build (output estatico), entao nao ha custo
+ * em runtime. O placeholder ocupa a PROPORCAO EXATA da foto final: quando o
+ * arquivo aparecer em public/img/, a imagem entra no mesmo espaco e nada no
+ * layout se desloca.
+ *
+ * Deixar o nome do arquivo visivel no placeholder e intencional: transforma
+ * "foto faltando" em algo obvio na revisao, em vez de um buraco silencioso.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  legenda?: string;
+  proporcao?: string;
+  /** A primeira imagem da dobra inicial nao deve ser lazy. */
+  prioridade?: boolean;
+  class?: string;
+  /** Cantos arredondados — desligar quando o pai ja recorta. */
+  arredondado?: boolean;
+}
+
+const {
+  src,
+  alt,
+  legenda,
+  proporcao = '3 / 2',
+  prioridade = false,
+  class: classe = '',
+  arredondado = true,
+} = Astro.props;
+
+// public/ e a raiz do que vai publicado, entao o caminho do arquivo e direto.
+const caminhoLocal = path.join(process.cwd(), 'public', src);
+const existe = fs.existsSync(caminhoLocal);
+
+const raio = arredondado ? 'rounded-2xl' : '';
+const nomeArquivo = src.split('/').pop();
+---
+
+<figure class={`m-0 ${classe}`}>
+  {
+    existe ? (
+      <img
+        src={src}
+        alt={alt}
+        loading={prioridade ? 'eager' : 'lazy'}
+        decoding={prioridade ? 'sync' : 'async'}
+        fetchpriority={prioridade ? 'high' : 'auto'}
+        class={`block w-full h-full object-cover bg-verde-suave ${raio}`}
+        style={`aspect-ratio: ${proporcao};`}
+      />
+    ) : (
+      <div
+        class={`flex flex-col items-center justify-center gap-2 border-2 border-dashed border-verde/25 bg-verde-suave px-4 text-center ${raio}`}
+        style={`aspect-ratio: ${proporcao};`}
+        role="img"
+        aria-label={`Foto ainda não disponível: ${legenda ?? alt}`}
+      >
+        <Icone nome="imagem" class="size-8 text-verde/40" />
+        {legenda && (
+          <span class="font-titulo text-base leading-tight text-verde-escuro">
+            {legenda}
+          </span>
+        )}
+        <span class="font-mono text-[0.72rem] tracking-tight text-suave">
+          {nomeArquivo}
+        </span>
+      </div>
+    )
+  }
+
+  {
+    legenda && existe && (
+      <figcaption class="mt-2 text-sm text-suave">{legenda}</figcaption>
+    )
+  }
+</figure>

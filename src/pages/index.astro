@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import FaixaDiferenciais from '../components/FaixaDiferenciais.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+import CardServico from '../components/CardServico.astro';
+import Galeria from '../components/Galeria.astro';
+import SecaoCTA from '../components/SecaoCTA.astro';
+import Icone from '../components/Icone.astro';
+import { servicosDestaque } from '../data/servicos';
+import { galeriaDestaque } from '../data/galeria';
+import { site, endereco, mapaLink } from '../data/site';
+---
+
+<BaseLayout
+  titulo="Início"
+  descricao={site.descricao}
+  caminho="/"
+>
+  <Hero />
+  <FaixaDiferenciais />
+
+  <!-- Quem somos, resumo -->
+  <section class="container-site py-16 md:py-20">
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <TituloSecao
+          chapeu="Quem somos"
+          titulo="Uma extensão do lar, com assistência especializada"
+        />
+        <div class="mt-6 space-y-4 text-lg text-suave">
+          <p>
+            O Casannova foi projetado para proporcionar conforto, qualidade de
+            vida e, principalmente, muito carinho. Nossa estrutura de serviços
+            prima pelo bem-estar e pela tranquilidade do residente, com apoio e
+            suporte durante as 24 horas.
+          </p>
+          <p>
+            O ideal é oferecer aos residentes uma extensão de seus lares —
+            assegurando conforto, segurança, solidariedade e assistência de uma
+            equipe multiprofissional: médico, fisioterapeuta, terapeuta
+            ocupacional, nutricionista, psicólogo e enfermagem 24 horas.
+          </p>
+        </div>
+        <a
+          href="/quem-somos/"
+          class="mt-6 inline-flex items-center gap-2 py-1.5 font-semibold text-verde hover:text-verde-escuro"
+        >
+          Conheça nossa missão e visão
+          <Icone nome="seta" class="size-5" />
+        </a>
+      </div>
+
+      <!-- Lema, destacado -->
+      <div class="rounded-3xl border border-borda bg-white p-8 md:p-10">
+        <p class="font-titulo text-2xl leading-snug text-verde-escuro md:text-3xl">
+          “Proporcionar qualidade de vida ao idoso.”
+        </p>
+        <p class="mt-4 text-sm font-semibold tracking-wide text-suave uppercase">
+          Nosso lema
+        </p>
+
+        <ul class="mt-8 space-y-3 border-t border-borda pt-6">
+          {
+            [
+              'Equipe multiprofissional presente na rotina',
+              'Enfermagem 24 horas, todos os dias do ano',
+              'Estrutura pensada para mobilidade e segurança',
+              'Acompanhamento também para a família',
+            ].map((item) => (
+              <li class="flex items-start gap-3 text-[0.95rem]">
+                <Icone nome="check" class="mt-0.5 size-5 shrink-0 text-verde" />
+                <span class="text-suave">{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços em destaque -->
+  <section class="border-y border-borda bg-verde-suave/40 py-16 md:py-20">
+    <div class="container-site">
+      <TituloSecao
+        chapeu="Serviços"
+        titulo="Cuidado contínuo, não pontual"
+        texto="A rotina do residencial combina acompanhamento clínico, alimentação planejada e convivência. Estes são alguns dos serviços inclusos."
+      />
+
+      <ul class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {servicosDestaque.map((servico) => <CardServico servico={servico} />)}
+      </ul>
+
+      <a
+        href="/servicos/"
+        class="mt-8 inline-flex items-center gap-2 py-1.5 font-semibold text-verde hover:text-verde-escuro"
+      >
+        Ver todos os serviços
+        <Icone nome="seta" class="size-5" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Prévia da estrutura -->
+  <section class="container-site py-16 md:py-20">
+    <TituloSecao
+      chapeu="Estrutura"
+      titulo="Conheça os ambientes"
+      texto="Quartos, áreas de convivência, espaços de fisioterapia e área externa."
+    />
+
+    <div class="mt-10">
+      <Galeria itens={galeriaDestaque} />
+    </div>
+
+    <a
+      href="/estrutura/"
+      class="mt-8 inline-flex items-center gap-2 py-1.5 font-semibold text-verde hover:text-verde-escuro"
+    >
+      Ver a estrutura completa
+      <Icone nome="seta" class="size-5" />
+    </a>
+  </section>
+
+  <!-- Localização -->
+  <section class="border-t border-borda bg-white py-16 md:py-20">
+    <div class="container-site">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center">
+        <div>
+          <TituloSecao chapeu="Localização" titulo="Onde estamos" />
+          <p class="mt-5 text-lg text-suave">
+            {endereco.logradouro}<br />
+            {endereco.bairro}<br />
+            {endereco.cidade} — {endereco.estado}, CEP {endereco.cep}
+          </p>
+        </div>
+
+        <div class="md:justify-self-end">
+          <a
+            href={mapaLink}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-xl border-2 border-verde/25 bg-white px-6 py-3 text-lg font-semibold text-verde-escuro transition-colors hover:border-verde/50"
+          >
+            <Icone nome="local" class="size-5" />
+            Abrir no Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SecaoCTA />
+</BaseLayout>

@@ -1,0 +1,96 @@
+---
+/**
+ * Conjunto de icones em traco, 24x24.
+ *
+ * Inline em SVG de proposito: sao poucos, evitam uma requisicao extra e herdam
+ * currentColor, entao acompanham a cor do contexto sem CSS adicional.
+ */
+interface Props {
+  nome: string;
+  class?: string;
+}
+
+const { nome, class: classe = 'size-6' } = Astro.props;
+
+const tracos: Record<string, string> = {
+  // Maleta médica
+  medico:
+    'M3 9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-8Z M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7 M12 11v5 M9.5 13.5h5',
+  // Coração com pulso
+  enfermagem:
+    'M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5c0 5.1-7 9.5-7 9.5Z M8 12.5h2l1.5-2 1.5 4 1.5-2h1.5',
+  // Halteres / reabilitação
+  fisioterapia:
+    'M4 9v6 M7 7v10 M17 7v10 M20 9v6 M7 12h10',
+  // Ondas de água
+  piscina:
+    'M3 16c1.8 0 1.8-1.5 3.6-1.5S8.4 16 10.2 16s1.8-1.5 3.6-1.5S15.6 16 17.4 16s1.8-1.5 3.6-1.5 M3 20c1.8 0 1.8-1.5 3.6-1.5S8.4 20 10.2 20s1.8-1.5 3.6-1.5S15.6 20 17.4 20s1.8-1.5 3.6-1.5 M8 11V6a2 2 0 0 1 4 0v5 M16 11V6a2 2 0 0 1 4 0',
+  // Cabeça com coração
+  psicologia:
+    'M20 12a8 8 0 1 0-4 6.9V22l3-1.5A8 8 0 0 0 20 12Z M12 15s-3-1.9-3-4a1.9 1.9 0 0 1 3-1.5A1.9 1.9 0 0 1 15 11c0 2.1-3 4-3 4Z',
+  // Mãos em atividade
+  terapia:
+    'M7 11V5.5a1.5 1.5 0 0 1 3 0V11 M10 11V4.5a1.5 1.5 0 0 1 3 0V11 M13 11V6a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7 6 6 0 0 1-6-6v-3a1.5 1.5 0 0 1 3 0',
+  // Ambulância
+  ambulancia:
+    'M3 8h11v9H3V8Z M14 11h3.5l3.5 3.5V17h-7v-6Z M6.5 17a1.75 1.75 0 1 0 3.5 0 1.75 1.75 0 1 0-3.5 0Z M15.5 17a1.75 1.75 0 1 0 3.5 0 1.75 1.75 0 1 0-3.5 0Z M8.5 10.5v3 M7 12h3',
+  // Prato e talheres
+  refeicao:
+    'M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z',
+  // Maçã / nutrição
+  nutricao:
+    'M12 8c-3 0-5 2.2-5 5.5S9 21 12 21s5-4.2 5-7.5S15 8 12 8Z M12 8V5 M12 5c0-1.5 1.3-2.5 3-2.5',
+  // Sol / atividades
+  atividades:
+    'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M12 3v2 M12 19v2 M3 12h2 M19 12h2 M5.6 5.6l1.4 1.4 M17 17l1.4 1.4 M18.4 5.6 17 7 M7 17l-1.4 1.4',
+  // Camiseta / lavanderia
+  lavanderia:
+    'M9 4 5 6v4h3v10h8V10h3V6l-4-2a3 3 0 0 1-6 0Z',
+  // Spray / limpeza
+  limpeza:
+    'M9 9h6v11H9V9Z M10.5 9V6h3v3 M13.5 7h3.5 M17 5v4 M11 13h3',
+  // Cama / enxoval
+  enxoval: 'M3 18v-6h13a4 4 0 0 1 4 4v2 M3 12V8 M3 18h18 M7 12V9.5h4V12',
+  // Câmera de segurança
+  camera:
+    'M4 6.5 17 4l1 4.5L5 11 4 6.5Z M6 11v3a2 2 0 0 0 2 2h6 M14 14h3v4h-3v-4Z',
+  // Telefone
+  telefone:
+    'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.6a1 1 0 0 1-.2 1l-2.3 2.2Z',
+  // Marcador de mapa
+  local: 'M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+  // Envelope
+  email: 'M3 6h18v12H3V6Z M3 7l9 6 9-6',
+  // Relógio
+  relogio: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 7.5V12l3 2',
+  // Seta / navegação
+  seta: 'M5 12h14 M13 6l6 6-6 6',
+  // Imagem — usado no placeholder de foto
+  imagem:
+    'M3 5h18v14H3V5Z M3 16l4.5-4.5 3.5 3.5 3-3L21 16 M15.5 9.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z',
+  // Check
+  check: 'M4 12.5 9 17.5 20 6.5',
+};
+
+const caminhos = (tracos[nome] ?? '').split(' M').filter(Boolean);
+---
+
+{
+  caminhos.length > 0 && (
+    <svg
+      class={classe}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {caminhos.map((d, i) => (
+        <path d={i === 0 ? d : `M${d}`} />
+      ))}
+    </svg>
+  )
+}

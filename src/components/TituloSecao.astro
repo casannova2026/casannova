@@ -1,0 +1,38 @@
+---
+/**
+ * Cabecalho de secao — mantem o mesmo ritmo tipografico em todas as paginas.
+ */
+interface Props {
+  titulo: string;
+  chapeu?: string;
+  texto?: string;
+  centralizado?: boolean;
+  /** Nivel do heading: h1 nas paginas internas, h2 nas secoes da Home. */
+  nivel?: 'h1' | 'h2';
+}
+
+const {
+  titulo,
+  chapeu,
+  texto,
+  centralizado = false,
+  nivel = 'h2',
+} = Astro.props;
+
+const Heading = nivel;
+const alinhamento = centralizado ? 'text-center mx-auto' : '';
+---
+
+<div class={`max-w-2xl ${alinhamento}`}>
+  {
+    chapeu && (
+      <p class="text-sm font-semibold tracking-[0.08em] text-verde uppercase">
+        {chapeu}
+      </p>
+    )
+  }
+
+  <Heading class="mt-2 text-3xl font-semibold md:text-4xl">{titulo}</Heading>
+
+  {texto && <p class="mt-4 text-lg text-suave">{texto}</p>}
+</div>
