@@ -7,18 +7,28 @@ interface Props {
 }
 
 const { servico } = Astro.props;
+
+// Mapeamento de cores vibrantes por categoria para quebrar a monotonia
+const coresCategoria = {
+  saude: 'bg-blue-100 text-blue-700 group-hover:bg-blue-600',
+  alimentacao: 'bg-orange-100 text-orange-700 group-hover:bg-orange-500',
+  'bem-estar': 'bg-purple-100 text-purple-700 group-hover:bg-purple-600',
+  conveniencia: 'bg-teal-100 text-teal-700 group-hover:bg-teal-500',
+};
+
+const corClasse = coresCategoria[servico.categoria] || 'bg-verde-suave text-verde group-hover:bg-verde';
 ---
 
 <li
-  class="flex h-full flex-col rounded-2xl border border-borda bg-white p-6 transition-shadow hover:shadow-md"
+  class="group flex h-full flex-col rounded-2xl border border-borda bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-transparent"
 >
   <div
-    class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-verde-suave text-verde"
+    class={`flex size-14 shrink-0 items-center justify-center rounded-xl transition-all duration-500 group-hover:text-white group-hover:shadow-lg ${corClasse}`}
   >
-    <Icone nome={servico.icone} class="size-6" />
+    <Icone nome={servico.icone} class="size-7 transition-transform duration-500 group-hover:scale-125 group-hover:rotate-6" />
   </div>
 
-  <h3 class="mt-4 font-titulo text-xl">{servico.titulo}</h3>
+  <h3 class="mt-5 font-titulo text-xl transition-colors duration-300 group-hover:text-[var(--color-verde-escuro)]">{servico.titulo}</h3>
 
   {
     servico.frequencia && (
