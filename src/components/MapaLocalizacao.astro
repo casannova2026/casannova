@@ -1,0 +1,44 @@
+---
+import { enderecoLinha, mapaLink } from '../data/site';
+---
+
+<section class="container-site py-16 md:py-24">
+  <div class="mb-12 text-center">
+    <h2 class="mb-4 text-3xl font-bold text-[var(--color-verde-escuro)] md:text-4xl">
+      Venha nos visitar
+    </h2>
+    <p class="mx-auto max-w-2xl text-lg text-[var(--color-suave)]">
+      {enderecoLinha}
+    </p>
+  </div>
+
+  <div class="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border-4 border-white shadow-xl">
+    <div class="aspect-video w-full bg-slate-200">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15317.072979260655!2d-56.06941579218751!3d-15.618037300000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x939dad7e31b8a913%3A0xc319dcfa55523b0!2sCasannova%20Residencial%20Geri%C3%A1trico!5e0!3m2!1spt-BR!2sbr!4v1714000000000!5m2!1spt-BR!2sbr"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização do Casannova Residencial Geriátrico"
+        class="absolute inset-0 h-full w-full"
+      ></iframe>
+    </div>
+    
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 md:bottom-8">
+      <a
+        href={mapaLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[var(--color-verde-escuro)] shadow-lg transition-transform hover:scale-105 hover:bg-gray-50"
+      >
+        <svg class="size-5 text-[var(--color-papoula)]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        Abrir no Google Maps
+      </a>
+    </div>
+  </div>
+</section>
