@@ -18,8 +18,19 @@ const { class: classe = '' } = Astro.props;
 const petalas = [0, 72, 144, 216, 288];
 ---
 
+<style>
+  .vento {
+    animation: balanco 7s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+  @keyframes balanco {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(2.5deg); }
+  }
+</style>
+
 <svg
-  class={classe}
+  class:list={[classe, 'vento']}
   viewBox="0 0 200 160"
   fill="none"
   aria-hidden="true"
