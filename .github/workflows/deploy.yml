@@ -1,0 +1,53 @@
+name: Publicar site no GitHub Pages
+
+# ATENCAO — gatilho manual de proposito.
+#
+# Enquanto Settings -> Pages -> Source ainda estiver em "Deploy from a branch",
+# o passo deploy-pages FALHA. Rodar em push agora so encheria o repositorio de
+# execucoes vermelhas sem publicar nada.
+#
+# No lancamento, depois de trocar o Source para "GitHub Actions", descomente o
+# bloco `push` abaixo para o deploy voltar a ser automatico a cada push na main.
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+# Permissoes exigidas pelo deploy oficial do Pages via OIDC.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicacao por vez; nao cancela a que ja esta rodando.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build do site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar dependencias e rodar astro build
+        uses: withastro/action@v3
+        with:
+          # O ambiente local ainda roda Node 18.20.8, que ja e EOL e faz o
+          # binario nativo do Tailwind 4 (@tailwindcss/oxide, engines >= 20)
+          # ser ignorado na instalacao. Aqui fixamos Node 20.
+          node-version: 20
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - name: Publicar no Pages
+        id: publicar
+        uses: actions/deploy-pages@v4

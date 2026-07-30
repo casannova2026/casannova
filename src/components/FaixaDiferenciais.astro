@@ -1,0 +1,29 @@
+---
+import { diferenciais } from '../data/servicos';
+import Icone from './Icone.astro';
+
+/**
+ * Os quatro numeros que a familia procura antes de qualquer texto.
+ *
+ * Todos vem do material institucional. Nada aqui e estimado ou arredondado
+ * para parecer melhor.
+ */
+---
+
+<section class="border-b border-borda bg-white">
+  <div class="container-site py-10">
+    <ul class="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
+      {
+        diferenciais.map((item) => (
+          <li class="flex flex-col items-center gap-2 text-center">
+            <Icone nome={item.icone} class="size-7 text-verde" />
+            <span class="font-titulo text-3xl font-bold text-verde-escuro md:text-4xl">
+              {item.valor}
+            </span>
+            <span class="text-sm leading-snug text-suave">{item.rotulo}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

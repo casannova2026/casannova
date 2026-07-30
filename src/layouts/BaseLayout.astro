@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BarraContatoMobile from '../components/BarraContatoMobile.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  caminho: string;
+  /** Desligar apenas na 404, que nao tem URL canonica propria. */
+  canonico?: boolean;
+}
+
+const { titulo, descricao, caminho, canonico = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#5f6b3f" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <Seo
+      titulo={titulo}
+      descricao={descricao}
+      caminho={caminho}
+      canonico={canonico}
+    />
+  </head>
+
+  <body class="respiro-barra-mobile">
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-verde focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+    >
+      Pular para o conteúdo
+    </a>
+
+    <Header />
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <Footer />
+    <BarraContatoMobile />
+  </body>
+</html>

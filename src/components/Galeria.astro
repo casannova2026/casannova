@@ -1,0 +1,33 @@
+---
+import type { ItemGaleria } from '../data/galeria';
+import { PROPORCAO_GALERIA } from '../data/galeria';
+import Foto from './Foto.astro';
+
+interface Props {
+  itens: ItemGaleria[];
+  /** Quantas colunas no desktop. */
+  colunas?: 2 | 3;
+}
+
+const { itens, colunas = 3 } = Astro.props;
+
+const grade =
+  colunas === 2
+    ? 'sm:grid-cols-2'
+    : 'sm:grid-cols-2 lg:grid-cols-3';
+---
+
+<ul class={`grid grid-cols-1 gap-5 ${grade}`}>
+  {
+    itens.map((item) => (
+      <li>
+        <Foto
+          src={item.src}
+          alt={item.alt}
+          legenda={item.legenda}
+          proporcao={PROPORCAO_GALERIA}
+        />
+      </li>
+    ))
+  }
+</ul>

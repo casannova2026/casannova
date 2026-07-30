@@ -1,0 +1,47 @@
+---
+import { contato, whatsappCom } from '../data/site';
+import Icone from './Icone.astro';
+
+/**
+ * Barra fixa no rodape, so no celular.
+ *
+ * Boa parte do publico sao familiares consultando pelo telefone, muitas vezes
+ * decidindo com urgencia. Deixar "Ligar" e "WhatsApp" sempre a um toque, sem
+ * precisar rolar nem procurar, e a decisao de UX mais importante deste site.
+ *
+ * O espaco que ela ocupa e reservado pela classe .respiro-barra-mobile no
+ * BaseLayout — senao ela cobriria o final do rodape.
+ */
+const zap = whatsappCom(
+  'Olá! Vi o site do Casannova e gostaria de mais informações.',
+);
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-borda bg-white/95 backdrop-blur-sm md:hidden"
+  style="padding-bottom: env(safe-area-inset-bottom);"
+>
+  <div class="grid grid-cols-2 gap-2 p-3">
+    <a
+      href={`tel:${contato.telefoneLink}`}
+      class="flex min-h-[3rem] items-center justify-center gap-2 rounded-xl bg-verde px-3 py-3 font-semibold text-white"
+    >
+      <Icone nome="telefone" class="size-5" />
+      Ligar
+    </a>
+
+    <a
+      href={zap}
+      target="_blank"
+      rel="noopener"
+      class="flex min-h-[3rem] items-center justify-center gap-2 rounded-xl bg-[#1faa54] px-3 py-3 font-semibold text-white"
+    >
+      <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2m0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3a8.2 8.2 0 1 1 7.2 4"
+        ></path>
+      </svg>
+      WhatsApp
+    </a>
+  </div>
+</div>

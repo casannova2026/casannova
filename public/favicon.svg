@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Papoula do logo Casannova, redesenhada em vetor.
+       O logo original e um raster de 260x60 (wordmark deitado) — nao serve para
+       icone quadrado. A flor e o elemento da marca que funciona isolado. -->
+  <rect width="64" height="64" rx="14" fill="#edefe4"/>
+
+  <!-- Haste -->
+  <path d="M32 56 C 32 46, 30 42, 32 36"
+        stroke="#5f6b3f" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Folha -->
+  <path d="M32 46 C 24 43, 20 37, 21 32 C 27 34, 31 40, 32 46 Z"
+        fill="#5f6b3f" opacity="0.75"/>
+
+  <!-- Flor: rosacea de 5 petalas -->
+  <g transform="translate(32 28)" fill="#b5232c">
+    <ellipse cx="0" cy="-10" rx="7.5" ry="10.5"/>
+    <ellipse cx="0" cy="-10" rx="7.5" ry="10.5" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-10" rx="7.5" ry="10.5" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-10" rx="7.5" ry="10.5" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-10" rx="7.5" ry="10.5" transform="rotate(288)"/>
+    <circle r="3.8" fill="#48512f"/>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+---
+/**
+ * Papoulas redesenhadas em vetor, a partir das tres flores do logo original.
+ *
+ * O logo e um raster de 260x60 — inutil para ampliar ou para virar icone
+ * quadrado. Redesenhar a flor resolve as duas coisas: decora o hero em qualquer
+ * tamanho e e a mesma forma usada no favicon.
+ *
+ * Decorativo: aria-hidden, nunca carrega informacao.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: classe = '' } = Astro.props;
+
+/** Uma flor: rosacea de 5 petalas + centro. */
+const petalas = [0, 72, 144, 216, 288];
+---
+
+<svg
+  class={classe}
+  viewBox="0 0 200 160"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- Hastes -->
+  <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.5">
+    <path d="M62 160 C 62 120, 58 96, 64 66" />
+    <path d="M104 160 C 104 128, 112 104, 120 84" />
+    <path d="M140 160 C 140 132, 146 118, 152 106" />
+  </g>
+
+  <!-- Folhas -->
+  <g fill="currentColor" opacity="0.35">
+    <path d="M62 122 C 46 116, 38 104, 40 94 C 52 96, 60 108, 62 122 Z" />
+    <path d="M108 128 C 124 124, 132 112, 130 102 C 118 105, 110 116, 108 128 Z" />
+  </g>
+
+  <!-- Flores -->
+  {
+    [
+      { cx: 64, cy: 60, escala: 1 },
+      { cx: 122, cy: 78, escala: 0.78 },
+      { cx: 153, cy: 100, escala: 0.6 },
+    ].map((flor) => (
+      <g transform={`translate(${flor.cx} ${flor.cy}) scale(${flor.escala})`}>
+        {petalas.map((angulo) => (
+          <ellipse
+            cx="0"
+            cy="-12"
+            rx="9"
+            ry="12.5"
+            transform={`rotate(${angulo})`}
+            fill="var(--color-papoula)"
+            opacity="0.9"
+          />
+        ))}
+        <circle r="4.5" fill="var(--color-verde-escuro)" opacity="0.85" />
+      </g>
+    ))
+  }
+</svg>

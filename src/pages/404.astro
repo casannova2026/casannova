@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icone from '../components/Icone.astro';
+import { navegacao, contato } from '../data/site';
+
+/**
+ * O site antigo usava query strings do Joomla. Links antigos indexados vao cair
+ * aqui — entao a pagina precisa oferecer caminho de volta e contato, nao so
+ * dizer "nao encontrado".
+ */
+---
+
+<BaseLayout
+  titulo="Página não encontrada"
+  descricao="A página que você procura não existe ou foi movida."
+  caminho="/404"
+  canonico={false}
+>
+  <section class="container-site py-20 md:py-28">
+    <div class="mx-auto max-w-xl text-center">
+      <p class="font-titulo text-6xl font-bold text-verde/30">404</p>
+
+      <h1 class="mt-4 text-3xl font-semibold md:text-4xl">
+        Não encontramos esta página
+      </h1>
+
+      <p class="mt-4 text-lg text-suave">
+        O endereço pode ter mudado. Nosso site foi reformulado, e alguns links
+        antigos deixaram de existir.
+      </p>
+
+      <ul class="mt-10 flex flex-wrap justify-center gap-3">
+        {
+          navegacao.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="inline-flex min-h-[2.75rem] items-center rounded-xl border border-borda bg-white px-5 py-2.5 font-medium text-texto transition-colors hover:border-verde/40 hover:text-verde-escuro"
+              >
+                {item.titulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-10 text-suave">
+        Se preferir falar com alguém, ligue para
+        <a
+          href={`tel:${contato.telefoneLink}`}
+          class="inline-flex items-center gap-1.5 font-semibold text-verde hover:text-verde-escuro"
+        >
+          <Icone nome="telefone" class="size-4" />
+          {contato.telefone}
+        </a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

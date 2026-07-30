@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+import Icone from '../components/Icone.astro';
+import {
+  contato,
+  endereco,
+  mapaLink,
+  redes,
+  whatsappCom,
+} from '../data/site';
+
+/**
+ * Sem formulario, por decisao de projeto.
+ *
+ * Nao ha backend (Pages e estatico) e um formulario exigiria servico de
+ * terceiro. Para este publico — familiares resolvendo algo urgente, no celular
+ * — botao direto de WhatsApp e telefone converte melhor e nao tem o que
+ * quebrar.
+ */
+const zap = whatsappCom(
+  'Olá! Vi o site do Casannova e gostaria de mais informações.',
+);
+---
+
+<BaseLayout
+  titulo="Contato"
+  descricao="Fale com o Casannova Residencial Geriátrico: WhatsApp (65) 9 9947-6305, telefone (65) 3054-4445. Rua 05, Quadra 12, nº 150 — Boa Esperança, Cuiabá/MT."
+  caminho="/contato"
+>
+  <section class="border-b border-borda bg-verde-suave py-14 md:py-20">
+    <div class="container-site">
+      <TituloSecao
+        nivel="h1"
+        chapeu="Contato"
+        titulo="Fale com a gente"
+        texto="Atendemos por telefone e WhatsApp. Se preferir, venha conhecer a casa — basta combinar um horário antes."
+      />
+    </div>
+  </section>
+
+  <section class="container-site py-16 md:py-20">
+    <!-- grid-cols-1 e min-w-0 sao necessarios: sem eles a coluna implicita
+         dimensiona por max-content e o endereco de e-mail (conteudo longo sem
+         espacos) estica a grade alem do container. -->
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
+      <!-- Canais diretos -->
+      <div class="min-w-0">
+        <h2 class="font-titulo text-2xl">Canais de atendimento</h2>
+
+        <div class="mt-6 flex flex-col gap-3">
+          <a
+            href={zap}
+            target="_blank"
+            rel="noopener"
+            class="flex items-center gap-4 rounded-2xl bg-[#1faa54] px-6 py-5 text-white transition-opacity hover:opacity-90"
+          >
+            <svg class="size-7 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2m0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.2.8.9-3.1-.2-.3a8.2 8.2 0 1 1 7.2 4"
+              ></path>
+            </svg>
+            <span>
+              <span class="block text-sm opacity-90">WhatsApp</span>
+              <span class="block text-xl font-semibold">{contato.whatsapp}</span>
+            </span>
+          </a>
+
+          <a
+            href={`tel:${contato.telefoneLink}`}
+            class="flex items-center gap-4 rounded-2xl bg-verde px-6 py-5 text-white transition-colors hover:bg-verde-escuro"
+          >
+            <Icone nome="telefone" class="size-7 shrink-0" />
+            <span>
+              <span class="block text-sm opacity-90">Telefone</span>
+              <span class="block text-xl font-semibold">{contato.telefone}</span>
+            </span>
+          </a>
+
+          <a
+            href={`mailto:${contato.email}`}
+            class="flex items-center gap-4 rounded-2xl border-2 border-borda bg-white px-6 py-5 transition-colors hover:border-verde/40"
+          >
+            <Icone nome="email" class="size-7 shrink-0 text-verde" />
+            <span class="min-w-0">
+              <span class="block text-sm text-suave">E-mail</span>
+              <!-- break-all em vez de truncate: o e-mail aparece inteiro e nao
+                   exige nowrap, que era o que esticava a grade. -->
+              <span class="block break-all text-lg font-semibold text-texto">
+                {contato.email}
+              </span>
+            </span>
+          </a>
+        </div>
+
+        <div class="mt-8 flex items-start gap-3 rounded-2xl bg-verde-suave p-5">
+          <Icone nome="relogio" class="mt-0.5 size-5 shrink-0 text-verde" />
+          <p class="text-[0.95rem] text-suave">
+            <strong class="font-semibold text-texto">Visitas</strong> — combine o
+            horário pelo WhatsApp ou telefone antes de vir, para que alguém da
+            equipe possa acompanhar você e apresentar a casa com calma.
+          </p>
+        </div>
+      </div>
+
+      <!-- Endereço -->
+      <div class="min-w-0">
+        <h2 class="font-titulo text-2xl">Onde estamos</h2>
+
+        <div class="mt-6 rounded-2xl border border-borda bg-white p-7">
+          <div class="flex gap-3">
+            <Icone nome="local" class="mt-1 size-6 shrink-0 text-verde" />
+            <address class="text-lg not-italic text-suave">
+              {endereco.logradouro}<br />
+              {endereco.bairro}<br />
+              {endereco.cidade} — {endereco.estado}<br />
+              CEP {endereco.cep}
+            </address>
+          </div>
+
+          <a
+            href={mapaLink}
+            target="_blank"
+            rel="noopener"
+            class="mt-6 inline-flex min-h-[3rem] w-full items-center justify-center gap-2.5 rounded-xl border-2 border-verde/25 px-6 py-3 font-semibold text-verde-escuro transition-colors hover:border-verde/50"
+          >
+            <Icone nome="local" class="size-5" />
+            Abrir no Google Maps
+          </a>
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-borda bg-white p-7">
+          <h3 class="font-titulo text-lg">Nas redes sociais</h3>
+          <ul class="mt-3">
+            {
+              redes.map((rede) => (
+                <li>
+                  <a
+                    href={rede.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-block py-2 font-medium text-verde underline decoration-verde/30 underline-offset-2 hover:decoration-verde"
+                  >
+                    {rede.nome}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

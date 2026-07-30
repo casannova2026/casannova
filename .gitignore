@@ -1,0 +1,19 @@
+# build
+dist/
+.astro/
+
+# dependencias
+node_modules/
+
+# ambiente
+.env
+.env.production
+
+# editores
+.idea/
+.vscode/
+*.swp
+
+# sistema
+.DS_Store
+Thumbs.db

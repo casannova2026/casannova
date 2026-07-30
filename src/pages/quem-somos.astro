@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+import SecaoCTA from '../components/SecaoCTA.astro';
+import Icone from '../components/Icone.astro';
+
+/**
+ * Texto reescrito a partir do site antigo, preservando a essencia e mantendo
+ * missao, visao e lema como estavam. Nenhum fato novo foi acrescentado —
+ * ano de fundacao, numero de residentes e certificacoes ficam de fora
+ * enquanto nao forem confirmados.
+ */
+const equipe = [
+  {
+    icone: 'medico',
+    titulo: 'Médico',
+    texto: 'Visitas periódicas com acompanhamento geriátrico.',
+  },
+  {
+    icone: 'enfermagem',
+    titulo: 'Enfermagem',
+    texto: 'Equipe completa, presente 24 horas por dia.',
+  },
+  {
+    icone: 'fisioterapia',
+    titulo: 'Fisioterapia',
+    texto: 'Fisioterapeuta gerontóloga, atendimento individual e em grupo.',
+  },
+  {
+    icone: 'terapia',
+    titulo: 'Terapia ocupacional',
+    texto: 'Foco na autonomia e nas capacidades funcionais.',
+  },
+  {
+    icone: 'nutricao',
+    titulo: 'Nutrição',
+    texto: 'Cardápio planejado e acompanhamento individual.',
+  },
+  {
+    icone: 'psicologia',
+    titulo: 'Psicologia',
+    texto: 'Atendimento ao residente e também aos familiares.',
+  },
+];
+---
+
+<BaseLayout
+  titulo="Quem somos"
+  descricao="Conheça o Casannova Residencial Geriátrico: missão, visão e a equipe multiprofissional que acompanha a rotina dos residentes em Cuiabá/MT."
+  caminho="/quem-somos"
+>
+  <!-- Cabeçalho da página -->
+  <section class="border-b border-borda bg-verde-suave py-14 md:py-20">
+    <div class="container-site">
+      <TituloSecao
+        nivel="h1"
+        chapeu="Quem somos"
+        titulo="Cuidar de quem cuidou de nós"
+        texto="Um residencial pensado para ser a continuação do lar, com a segurança de uma equipe especializada por perto."
+      />
+    </div>
+  </section>
+
+  <!-- Texto institucional -->
+  <section class="container-site py-16 md:py-20">
+    <div class="max-w-3xl space-y-5 text-lg text-suave">
+      <p>
+        O Residencial Geriátrico Casannova foi projetado para proporcionar
+        conforto, qualidade de vida e, principalmente, muito carinho.
+        Disponibilizamos uma estrutura de produtos e serviços que prima pelo
+        bem-estar e pela tranquilidade de nossos residentes, oferecendo apoio e
+        suporte durante as 24 horas.
+      </p>
+      <p>
+        Nosso ideal é oferecer aos residentes uma extensão de seus lares,
+        assegurando conforto, segurança, apoio, solidariedade e assistência
+        especializada, com uma equipe multiprofissional formada por médico,
+        fisioterapeuta, terapeuta ocupacional, nutricionista, psicólogo e
+        enfermagem 24 horas.
+      </p>
+    </div>
+
+    <!-- Missão, visão, lema -->
+    <div class="mt-14 grid gap-5 md:grid-cols-3">
+      <div class="rounded-2xl border border-borda bg-white p-7">
+        <h2 class="font-titulo text-xl text-verde">Missão</h2>
+        <p class="mt-3 text-[0.95rem] leading-relaxed text-suave">
+          Promover qualidade de vida aos nossos clientes e aos seus familiares,
+          através de um atendimento solidário aliado ao conhecimento mais atual
+          em Gerontologia.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-borda bg-white p-7">
+        <h2 class="font-titulo text-xl text-verde">Visão</h2>
+        <p class="mt-3 text-[0.95rem] leading-relaxed text-suave">
+          Ser o residencial de referência em moradia para idosos em Cuiabá,
+          através do atendimento e da constante qualificação da equipe
+          multiprofissional.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-verde/20 bg-verde-suave p-7">
+        <h2 class="font-titulo text-xl text-verde">Lema</h2>
+        <p class="mt-3 font-titulo text-xl leading-snug text-verde-escuro">
+          “Proporcionar qualidade de vida ao idoso.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipe -->
+  <section class="border-y border-borda bg-verde-suave/40 py-16 md:py-20">
+    <div class="container-site">
+      <TituloSecao
+        chapeu="Equipe"
+        titulo="Uma equipe multiprofissional"
+        texto="O cuidado com o idoso não cabe em uma única especialidade. Estes são os profissionais envolvidos na rotina do residencial."
+      />
+
+      <ul class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          equipe.map((membro) => (
+            <li class="flex gap-4 rounded-2xl border border-borda bg-white p-6">
+              <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-verde-suave text-verde">
+                <Icone nome={membro.icone} class="size-6" />
+              </div>
+              <div>
+                <h3 class="font-titulo text-lg">{membro.titulo}</h3>
+                <p class="mt-1 text-[0.9rem] leading-relaxed text-suave">
+                  {membro.texto}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <SecaoCTA
+    titulo="Converse com a nossa equipe"
+    texto="Tire suas dúvidas sobre a rotina, o acompanhamento e como funciona a adaptação de um novo residente."
+    mensagem="Olá! Gostaria de saber mais sobre a equipe e a rotina do Casannova."
+  />
+</BaseLayout>

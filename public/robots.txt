@@ -1,0 +1,8 @@
+# Casannova Residencial Geriatrico
+# A pagina de manutencao bloqueava a indexacao por meta tag, e era isso que
+# impedia o dominio de aparecer no Google. O site definitivo libera tudo.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://casannova.com.br/sitemap-index.xml
