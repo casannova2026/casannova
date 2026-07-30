@@ -10,8 +10,8 @@ name: Publicar site no GitHub Pages
 # bloco `push` abaixo para o deploy voltar a ser automatico a cada push na main.
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
 
 # Permissoes exigidas pelo deploy oficial do Pages via OIDC.
 permissions:
