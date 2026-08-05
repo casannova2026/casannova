@@ -44,6 +44,21 @@ Site institucional do Casannova Residencial Geriátrico, em Cuiabá/MT. Este rep
 
 ## Conteúdo (extraído do site antigo, para reaproveitar/reescrever)
 
+> ### ⚠ Correções da diretoria — 05/08/2026
+>
+> O conteúdo desta seção veio do site antigo e **está desatualizado nestes
+> pontos**. O que vale é a lista abaixo; a fonte de verdade no código é
+> `src/data/site.ts` e `src/data/servicos.ts`.
+>
+> - **Telefone fixo (65) 3054-4445 saiu.** Só o celular **(65) 99947-6305**,
+>   que atende ligação e WhatsApp.
+> - **Endereço:** Rua José Villanova Torres, Quadra 12, nº 150 — Boa Esperança,
+>   Cuiabá/MT. (Era "Rua 05" no material antigo.)
+> - **Visita médica é 1x por semana**, clínica e geriátrica — não 3x.
+> - **Não há terapeuta ocupacional** na equipe.
+> - **A piscina não é aquecida.**
+> - **Há sala de TV** entre os ambientes.
+
 ### Textos institucionais
 
 **Quem somos** (texto literal do site antigo, pode reescrever mas mantém a essência):

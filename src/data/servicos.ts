@@ -46,9 +46,9 @@ export const servicos: Servico[] = [
   // ---------- Saúde e cuidado ----------
   {
     titulo: 'Visita médica',
-    frequencia: '3x por semana',
+    frequencia: '1x por semana',
     descricao:
-      'Acompanhamento geriátrico periódico, com avaliação clínica e ajuste de conduta conforme a necessidade de cada residente.',
+      'Avaliação clínica e geriátrica semanal, com ajuste de conduta conforme a necessidade de cada residente.',
     icone: 'medico',
     categoria: 'saude',
     destaque: true,
@@ -75,7 +75,7 @@ export const servicos: Servico[] = [
     titulo: 'Hidroterapia',
     frequencia: '1x por semana',
     descricao:
-      'Sessões em piscina aquecida acompanhadas por fisioterapeuta — trabalho articular com menos impacto.',
+      'Sessões na piscina acompanhadas por fisioterapeuta — trabalho articular com menos impacto.',
     icone: 'piscina',
     categoria: 'saude',
     destaque: true,
@@ -86,14 +86,6 @@ export const servicos: Servico[] = [
     descricao:
       'Atendimento ao residente e também aos familiares, que costumam precisar de apoio na fase de adaptação.',
     icone: 'psicologia',
-    categoria: 'saude',
-  },
-  {
-    titulo: 'Terapia ocupacional',
-    frequencia: 'em grupo',
-    descricao:
-      'Atividades voltadas à manutenção e à restauração das capacidades funcionais e da autonomia.',
-    icone: 'terapia',
     categoria: 'saude',
   },
   {
@@ -178,5 +170,5 @@ export const diferenciais = [
   { valor: '24h', rotulo: 'Enfermagem no local', icone: 'enfermagem' },
   { valor: '6', rotulo: 'Refeições por dia', icone: 'refeicao' },
   { valor: '5x', rotulo: 'Fisioterapia por semana', icone: 'fisioterapia' },
-  { valor: '3x', rotulo: 'Visita médica por semana', icone: 'medico' },
+  { valor: '1x', rotulo: 'Visita médica por semana', icone: 'medico' },
 ] as const;

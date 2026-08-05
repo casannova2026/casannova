@@ -73,7 +73,7 @@ export const galeria: ItemGaleria[] = [
   },
   {
     src: '/img/foto-06.jpg',
-    legenda: 'Piscina aquecida',
+    legenda: 'Piscina',
     alt: 'Piscina cercada por guarda-corpo, com escada de acesso e área gramada ao redor',
     largura: 1086,
     altura: 1448,

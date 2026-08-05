@@ -35,7 +35,7 @@ minúsculas (`.jpg`, não `.JPG`).
 | `foto-03.jpg` | Apartamento para três | idem |
 | `foto-04.jpg` | Refeitório | idem |
 | `foto-05.jpg` | Sala de fisioterapia | idem |
-| `foto-06.jpg` | Piscina aquecida | idem |
+| `foto-06.jpg` | Piscina | idem |
 | `foto-07.jpg` | Entrada e jardim | idem |
 | `foto-08.jpg` | Fachada vista da rua | idem |
 

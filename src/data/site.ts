@@ -14,20 +14,24 @@ export const site = {
     'Residencial geriátrico em Cuiabá/MT com enfermagem 24 horas, equipe multiprofissional e estrutura pensada para o conforto do idoso.',
 } as const;
 
+/**
+ * Um unico numero, celular, que atende ligacao e WhatsApp. O fixo
+ * (65) 3054-4445 saiu do site em agosto/2026 a pedido da diretoria.
+ */
 export const contato = {
   /** Formato de exibicao, padrao brasileiro. */
-  telefone: '(65) 3054-4445',
+  telefone: '(65) 99947-6305',
   /** Formato para href="tel:" — E.164, sem espacos. */
-  telefoneLink: '+556530544445',
+  telefoneLink: '+5565999476305',
 
-  whatsapp: '(65) 9 9947-6305',
+  whatsapp: '(65) 99947-6305',
   whatsappLink: 'https://wa.me/5565999476305',
 
   email: 'diretoria@casannova.com.br',
 } as const;
 
 export const endereco = {
-  logradouro: 'Rua 05, Quadra 12, nº 150',
+  logradouro: 'Rua José Villanova Torres, Quadra 12, nº 150',
   bairro: 'Bairro Boa Esperança',
   cidade: 'Cuiabá',
   estado: 'MT',
