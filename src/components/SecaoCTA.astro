@@ -1,6 +1,7 @@
 ---
 import { contato, whatsappCom } from '../data/site';
 import Icone from './Icone.astro';
+import MotivoPapoula from './MotivoPapoula.astro';
 
 interface Props {
   titulo?: string;
@@ -20,9 +21,15 @@ const zap = whatsappCom(mensagem);
 
 <section class="container-site py-16 md:py-20">
   <div
-    class="rounded-3xl border border-borda bg-verde-suave px-6 py-12 text-center md:px-12 md:py-16"
+    class="relative overflow-hidden rounded-3xl border border-borda bg-verde-suave px-6 py-12 text-center md:px-12 md:py-16"
   >
-    <h2 class="font-titulo text-3xl md:text-4xl">{titulo}</h2>
+    <!-- Papoulas da marca no canto livre do cartão. Só a partir de lg: em telas
+         menores o cartão encolhe e o texto centralizado alcança esse canto. -->
+    <MotivoPapoula
+      class="pointer-events-none absolute -left-4 bottom-0 hidden h-36 w-auto text-verde opacity-45 lg:block"
+    />
+
+    <h2 class="relative font-titulo text-3xl md:text-4xl">{titulo}</h2>
 
     <p class="mx-auto mt-4 max-w-xl text-lg text-suave">{texto}</p>
 

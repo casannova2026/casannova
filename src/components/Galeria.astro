@@ -1,8 +1,16 @@
 ---
 import type { ItemGaleria } from '../data/galeria';
-import { PROPORCAO_GALERIA } from '../data/galeria';
 import Foto from './Foto.astro';
+import Icone from './Icone.astro';
+import Lightbox from './Lightbox.astro';
 
+/**
+ * Grade de fotos em mosaico.
+ *
+ * Colunas CSS em vez de grid: as fotos do acervo tem proporcoes diferentes
+ * (deitadas, em pe, quadradas) e o mosaico acomoda todas na altura natural,
+ * sem recorte. Uma grade de linhas iguais exigiria cortar as fotos em pe.
+ */
 interface Props {
   itens: ItemGaleria[];
   /** Quantas colunas no desktop. */
@@ -11,23 +19,45 @@ interface Props {
 
 const { itens, colunas = 3 } = Astro.props;
 
-const grade =
-  colunas === 2
-    ? 'sm:grid-cols-2'
-    : 'sm:grid-cols-2 lg:grid-cols-3';
+const grade = colunas === 2 ? 'sm:columns-2' : 'sm:columns-2 lg:columns-3';
 ---
 
-<ul class={`grid grid-cols-1 gap-5 ${grade}`}>
+<ul class={`columns-1 gap-5 ${grade}`}>
   {
     itens.map((item) => (
-      <li>
-        <Foto
-          src={item.src}
-          alt={item.alt}
-          legenda={item.legenda}
-          proporcao={PROPORCAO_GALERIA}
-        />
+      <li class="mb-5 break-inside-avoid">
+        <button
+          type="button"
+          data-foto={item.src}
+          data-alt={item.alt}
+          data-legenda={item.legenda}
+          aria-label={`Ampliar foto — ${item.alt}`}
+          class="group relative block w-full overflow-hidden rounded-2xl"
+        >
+          <Foto
+            src={item.src}
+            alt=""
+            legenda={item.legenda}
+            largura={item.largura}
+            altura={item.altura}
+            mostrarLegenda={false}
+            arredondado={false}
+          />
+
+          <span class="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-white/85 text-verde-escuro opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            <Icone nome="ampliar" class="size-5" />
+          </span>
+
+          <span
+            aria-hidden="true"
+            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pt-10 pb-3 text-left font-titulo text-lg text-white"
+          >
+            {item.legenda}
+          </span>
+        </button>
       </li>
     ))
   }
 </ul>
+
+<Lightbox />

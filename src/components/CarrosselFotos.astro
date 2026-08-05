@@ -1,0 +1,149 @@
+---
+import type { ItemGaleria } from '../data/galeria';
+import Foto from './Foto.astro';
+import Icone from './Icone.astro';
+import Lightbox from './Lightbox.astro';
+
+/**
+ * Faixa de fotos que rola na horizontal.
+ *
+ * O acervo mistura fotos deitadas, em pe e quadradas. Em vez de recortar tudo
+ * numa proporcao unica — o que decapitaria a piscina e o refeitorio —, todos os
+ * cartoes tem a MESMA ALTURA e a largura sai da proporcao real: em pe fica
+ * estreito, deitado fica largo. A faixa segue alinhada e nada e cortado.
+ *
+ * A rolagem e nativa (overflow-x + scroll-snap): funciona com o dedo, com o
+ * trackpad e com o teclado mesmo se o JavaScript falhar. As setas sao um
+ * atalho a mais, nao o mecanismo.
+ */
+interface Props {
+  itens: ItemGaleria[];
+  /** Altura da faixa — sobrescreve o padrao quando a secao pede outro ritmo. */
+  class?: string;
+}
+
+const { itens, class: classe = '' } = Astro.props;
+
+const alturaCartao = 'h-64 sm:h-80 lg:h-[26rem]';
+---
+
+<div class={`relative ${classe}`}>
+  <ul
+    data-carrossel
+    tabindex="0"
+    role="region"
+    aria-label="Fotos dos ambientes do residencial"
+    class="carrossel -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-3 md:-mx-8 md:scroll-px-8 md:px-8"
+  >
+    {
+      itens.map((item) => (
+        <li
+          class={`shrink-0 snap-start ${alturaCartao}`}
+          style={`aspect-ratio: ${item.largura} / ${item.altura};`}
+        >
+          <button
+            type="button"
+            data-foto={item.src}
+            data-alt={item.alt}
+            data-legenda={item.legenda}
+            aria-label={`Ampliar foto — ${item.alt}`}
+            class="group relative block h-full w-full overflow-hidden rounded-2xl"
+          >
+            <Foto
+              src={item.src}
+              alt=""
+              legenda={item.legenda}
+              largura={item.largura}
+              altura={item.altura}
+              mostrarLegenda={false}
+              arredondado={false}
+              class="h-full"
+            />
+
+            {/* Lupa: sinaliza que da para ampliar, sem poluir a foto. */}
+            <span class="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-white/85 text-verde-escuro opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <Icone nome="ampliar" class="size-5" />
+            </span>
+
+            <span
+              aria-hidden="true"
+              class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pt-10 pb-3 text-left font-titulo text-lg text-white"
+            >
+              {item.legenda}
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Setas: atalho de desktop. No celular a rolagem com o dedo ja resolve. -->
+  <button
+    type="button"
+    data-carrossel-passo="-1"
+    aria-label="Foto anterior"
+    class="absolute top-1/2 -left-3 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-borda bg-white text-verde-escuro shadow-md transition hover:bg-verde-suave disabled:pointer-events-none disabled:opacity-0 md:flex"
+  >
+    <Icone nome="seta" class="size-6 rotate-180" />
+  </button>
+
+  <button
+    type="button"
+    data-carrossel-passo="1"
+    aria-label="Próxima foto"
+    class="absolute top-1/2 -right-3 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-borda bg-white text-verde-escuro shadow-md transition hover:bg-verde-suave disabled:pointer-events-none disabled:opacity-0 md:flex"
+  >
+    <Icone nome="seta" class="size-6" />
+  </button>
+</div>
+
+<Lightbox />
+
+<style>
+  /* Barra de rolagem discreta, mas visivel: e a pista de que ha mais fotos. */
+  .carrossel {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-borda) transparent;
+  }
+
+  .carrossel::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .carrossel::-webkit-scrollbar-thumb {
+    background: var(--color-borda);
+    border-radius: 999px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carrossel]').forEach((faixa) => {
+    const moldura = faixa.parentElement;
+    if (!moldura) return;
+
+    const setas = Array.from(
+      moldura.querySelectorAll<HTMLButtonElement>('[data-carrossel-passo]'),
+    );
+    if (setas.length === 0) return;
+
+    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    setas.forEach((seta) => {
+      seta.addEventListener('click', () => {
+        const passo = Number(seta.dataset.carrosselPasso) * faixa.clientWidth * 0.8;
+        faixa.scrollBy({ left: passo, behavior: suave ? 'smooth' : 'auto' });
+      });
+    });
+
+    // Seta apagada na ponta: evita o clique que nao faz nada.
+    const atualizarSetas = () => {
+      const fim = faixa.scrollWidth - faixa.clientWidth;
+      setas[0].disabled = faixa.scrollLeft <= 1;
+      setas[1].disabled = faixa.scrollLeft >= fim - 1;
+    };
+
+    faixa.addEventListener('scroll', atualizarSetas, { passive: true });
+    window.addEventListener('resize', atualizarSetas);
+    atualizarSetas();
+  });
+</script>

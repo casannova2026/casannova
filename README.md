@@ -84,6 +84,23 @@ renderiza um placeholder **na proporção exata** da foto final, com o nome do
 arquivo visível. Quando a foto aparece, ela ocupa o mesmo espaço e nada no
 layout se desloca.
 
+A proporção sai de `largura`/`altura` em `src/data/galeria.ts`, que são as
+dimensões reais do arquivo.
+
+### Fotos de proporções diferentes
+
+O acervo mistura fotos deitadas, em pé e quadradas. Nenhuma é recortada:
+
+- **Home** — `CarrosselFotos.astro`: faixa horizontal, todos os cartões com a
+  mesma altura e a largura saindo da proporção real. A rolagem é nativa
+  (`overflow-x` + `scroll-snap`); as setas são atalho, não mecanismo.
+- **`/estrutura`** — `Galeria.astro`: mosaico em colunas CSS, cada foto na
+  altura natural.
+- **Ampliar** — `Lightbox.astro`: um `<dialog>` por página, compartilhado por
+  todas as fotos. Nativo, então `Esc`, prisão de foco e retorno do foco vêm de
+  graça. Os únicos `<script>` do site estão nesses dois componentes, e são
+  progressivos: sem JS o carrossel ainda rola e as fotos continuam visíveis.
+
 ---
 
 ## Duas armadilhas já resolvidas (não reintroduzir)
@@ -113,7 +130,7 @@ branch", o passo `deploy-pages` falha.
 
 Sequência do lançamento, na ordem:
 
-1. Colocar as fotos em `public/img/` conforme [FOTOS.md](FOTOS.md).
+1. ~~Colocar as fotos em `public/img/`~~ — feito, ver [FOTOS.md](FOTOS.md).
 2. Mesclar na `main`.
 3. Descomentar o gatilho `push` no workflow.
 4. GitHub → **Settings → Pages → Source → "GitHub Actions"**.

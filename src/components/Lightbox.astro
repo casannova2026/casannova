@@ -1,0 +1,119 @@
+---
+import Icone from './Icone.astro';
+
+/**
+ * Visualizador de foto em tela cheia.
+ *
+ * Um unico <dialog> por pagina, compartilhado por todas as fotos: cada gatilho
+ * e um <button data-foto> carregando src/alt/legenda, e a navegacao percorre os
+ * gatilhos na ordem em que aparecem no HTML. Assim carrossel e grade usam o
+ * mesmo visualizador sem duplicar markup.
+ *
+ * <dialog> nativo resolve de graca o que costuma exigir biblioteca: Esc fecha,
+ * o foco fica preso dentro do modal e volta sozinho para o botao de origem, e o
+ * resto da pagina fica inerte para leitores de tela.
+ *
+ * Progressivo: sem JavaScript nenhum gatilho e criado e as fotos continuam
+ * visiveis na pagina — so nao ampliam.
+ */
+---
+
+<dialog
+  data-lightbox
+  aria-label="Foto ampliada"
+  class="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-black/85"
+>
+  <div class="relative flex h-full w-full items-center justify-center p-4 md:p-8">
+    <!-- Fechar: canto superior direito, alvo generoso para toque. -->
+    <button
+      type="button"
+      data-lightbox-fechar
+      aria-label="Fechar foto"
+      class="absolute top-3 right-3 z-10 flex size-12 items-center justify-center rounded-full bg-white/90 text-verde-escuro shadow-lg transition-colors hover:bg-white md:top-5 md:right-5"
+    >
+      <Icone nome="fechar" class="size-6" />
+    </button>
+
+    <button
+      type="button"
+      data-lightbox-passo="-1"
+      aria-label="Foto anterior"
+      class="absolute top-1/2 left-2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-verde-escuro shadow-lg transition-colors hover:bg-white md:left-5"
+    >
+      <Icone nome="seta" class="size-6 rotate-180" />
+    </button>
+
+    <button
+      type="button"
+      data-lightbox-passo="1"
+      aria-label="Próxima foto"
+      class="absolute top-1/2 right-2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-verde-escuro shadow-lg transition-colors hover:bg-white md:right-5"
+    >
+      <Icone nome="seta" class="size-6" />
+    </button>
+
+    <figure class="m-0 flex max-h-full flex-col items-center gap-3">
+      <img
+        data-lightbox-img
+        src=""
+        alt=""
+        class="max-h-[80vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+      />
+      <figcaption
+        data-lightbox-legenda
+        class="rounded-full bg-white/90 px-5 py-2 text-center font-titulo text-lg text-verde-escuro"
+      >
+      </figcaption>
+    </figure>
+  </div>
+</dialog>
+
+<script>
+  const dialogo = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  if (dialogo) {
+    const imagem = dialogo.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+    const legenda = dialogo.querySelector<HTMLElement>('[data-lightbox-legenda]')!;
+    const gatilhos = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-foto]'),
+    );
+
+    let atual = 0;
+
+    const mostrar = (indice: number) => {
+      // Circular: passar da ultima volta para a primeira.
+      atual = (indice + gatilhos.length) % gatilhos.length;
+      const gatilho = gatilhos[atual];
+      imagem.src = gatilho.dataset.foto ?? '';
+      imagem.alt = gatilho.dataset.alt ?? '';
+      legenda.textContent = gatilho.dataset.legenda ?? '';
+    };
+
+    gatilhos.forEach((gatilho, indice) => {
+      gatilho.addEventListener('click', () => {
+        mostrar(indice);
+        dialogo.showModal();
+      });
+    });
+
+    dialogo.querySelectorAll<HTMLButtonElement>('[data-lightbox-passo]').forEach((botao) => {
+      botao.addEventListener('click', () => {
+        mostrar(atual + Number(botao.dataset.lightboxPasso));
+      });
+    });
+
+    dialogo
+      .querySelector<HTMLButtonElement>('[data-lightbox-fechar]')!
+      .addEventListener('click', () => dialogo.close());
+
+    // Clique fora da foto fecha: o <dialog> ocupa a tela toda, entao o alvo so
+    // e o proprio dialogo quando o clique cai na area vazia ao redor.
+    dialogo.addEventListener('click', (evento) => {
+      if (evento.target === dialogo) dialogo.close();
+    });
+
+    dialogo.addEventListener('keydown', (evento) => {
+      if (evento.key === 'ArrowRight') mostrar(atual + 1);
+      if (evento.key === 'ArrowLeft') mostrar(atual - 1);
+    });
+  }
+</script>

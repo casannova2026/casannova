@@ -20,22 +20,34 @@ interface Props {
   alt: string;
   legenda?: string;
   proporcao?: string;
+  /** Dimensoes reais do arquivo: viram width/height e definem a proporcao. */
+  largura?: number;
+  altura?: number;
   /** A primeira imagem da dobra inicial nao deve ser lazy. */
   prioridade?: boolean;
   class?: string;
   /** Cantos arredondados — desligar quando o pai ja recorta. */
   arredondado?: boolean;
+  /** Legenda abaixo da foto — desligar quando o pai ja exibe o texto. */
+  mostrarLegenda?: boolean;
 }
 
 const {
   src,
   alt,
   legenda,
-  proporcao = '3 / 2',
+  proporcao,
+  largura,
+  altura,
   prioridade = false,
   class: classe = '',
   arredondado = true,
+  mostrarLegenda = true,
 } = Astro.props;
+
+// A proporcao real da foto tem prioridade sobre a informada a mao.
+const proporcaoFinal =
+  largura && altura ? `${largura} / ${altura}` : (proporcao ?? '3 / 2');
 
 // public/ e a raiz do que vai publicado, entao o caminho do arquivo e direto.
 const caminhoLocal = path.join(process.cwd(), 'public', src);
@@ -51,16 +63,18 @@ const nomeArquivo = src.split('/').pop();
       <img
         src={src}
         alt={alt}
+        width={largura}
+        height={altura}
         loading={prioridade ? 'eager' : 'lazy'}
         decoding={prioridade ? 'sync' : 'async'}
         fetchpriority={prioridade ? 'high' : 'auto'}
         class={`block w-full h-full object-cover bg-verde-suave ${raio}`}
-        style={`aspect-ratio: ${proporcao};`}
+        style={`aspect-ratio: ${proporcaoFinal};`}
       />
     ) : (
       <div
         class={`flex flex-col items-center justify-center gap-2 border-2 border-dashed border-verde/25 bg-verde-suave px-4 text-center ${raio}`}
-        style={`aspect-ratio: ${proporcao};`}
+        style={`aspect-ratio: ${proporcaoFinal};`}
         role="img"
         aria-label={`Foto ainda não disponível: ${legenda ?? alt}`}
       >
@@ -78,7 +92,7 @@ const nomeArquivo = src.split('/').pop();
   }
 
   {
-    legenda && existe && (
+    legenda && existe && mostrarLegenda && (
       <figcaption class="mt-2 text-sm text-suave">{legenda}</figcaption>
     )
   }

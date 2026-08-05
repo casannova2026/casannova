@@ -1,10 +1,10 @@
 # Guia de fotos do site
 
-Este arquivo lista **exatamente** quais fotos o site espera e com que nome cada
-uma deve ser salva. Enquanto uma foto não existir, o site mostra um espaço
-tracejado no lugar dela, com o nome do arquivo escrito dentro.
+As fotos do site já estão no ar. Este arquivo diz **qual foto é qual** e como
+trocar qualquer uma delas sem mexer em código.
 
-O site **só deve ir ao ar depois** que as fotos estiverem no lugar.
+Se um arquivo for apagado por engano, o site não quebra: aparece um espaço
+tracejado no lugar, com o nome do arquivo escrito dentro.
 
 ---
 
@@ -27,37 +27,41 @@ minúsculas (`.jpg`, não `.JPG`).
 
 ## Lista de fotos
 
-| Arquivo | Ambiente | Proporção | Tamanho mínimo |
-|---|---|---|---|
-| `hero.jpg` | Fachada ou área de convivência (foto de abertura) | 16:9 (paisagem) | 1920 × 1080 |
-| `foto-01.jpg` | Quarto individual | 3:2 (paisagem) | 1600 × 1067 |
-| `foto-02.jpg` | Quarto duplo | 3:2 | 1600 × 1067 |
-| `foto-03.jpg` | Refeitório | 3:2 | 1600 × 1067 |
-| `foto-04.jpg` | Sala de convivência | 3:2 | 1600 × 1067 |
-| `foto-05.jpg` | Sala de fisioterapia | 3:2 | 1600 × 1067 |
-| `foto-06.jpg` | Piscina aquecida | 3:2 | 1600 × 1067 |
-| `foto-07.jpg` | Jardim / área externa | 3:2 | 1600 × 1067 |
-| `foto-08.jpg` | Espaço de atividades | 3:2 | 1600 × 1067 |
-| `foto-09.jpg` | Posto de enfermagem | 3:2 | 1600 × 1067 |
-| `foto-10.jpg` | Fachada | 3:2 | 1600 × 1067 |
+| Arquivo | Ambiente | Onde aparece |
+|---|---|---|
+| `hero.jpg` | Pátio, pergolado e piscina | Abertura da página inicial |
+| `foto-01.jpg` | Apartamento individual | Carrossel da home e página Estrutura |
+| `foto-02.jpg` | Apartamento duplo | idem |
+| `foto-03.jpg` | Apartamento para três | idem |
+| `foto-04.jpg` | Refeitório | idem |
+| `foto-05.jpg` | Sala de fisioterapia | idem |
+| `foto-06.jpg` | Piscina aquecida | idem |
+| `foto-07.jpg` | Entrada e jardim | idem |
+| `foto-08.jpg` | Fachada vista da rua | idem |
 
-As seis primeiras (`foto-01` a `foto-06`) também aparecem na página inicial.
-Se precisar priorizar, comece por elas e pelo `hero.jpg`.
+Fotos **deitadas, em pé ou quadradas** funcionam: o carrossel da home mantém
+todas na mesma altura e a página Estrutura monta um mosaico. Nenhuma foto é
+recortada.
 
-Não é preciso recortar na proporção exata — o site recorta pelo centro
-automaticamente. Só evite fotos em pé (retrato), porque o corte fica ruim.
+**Uma ressalva:** se a foto nova tiver formato diferente da que ela substitui
+(por exemplo, entra uma deitada no lugar de uma em pé), avise — há dois números
+por foto em `src/data/galeria.ts` que precisam acompanhar, senão o espaço
+reservado fica com a proporção antiga por um instante ao carregar a página.
+Trocar por uma foto de formato parecido não exige nada.
+
+### Quer acrescentar uma foto nova?
+
+Subir `foto-09.jpg` sozinho não faz nada — a lista de fotos fica em
+`src/data/galeria.ts`, com a legenda e a descrição de cada uma. Peça o ajuste.
 
 ---
 
 ## Como tirar as fotos
 
-Qualquer celular atual serve. O acervo do site antigo tem no máximo 640×426,
-resolução baixa demais para as telas de hoje — por isso as fotos novas são
-necessárias.
+Qualquer celular atual serve.
 
 **O que faz diferença:**
 
-- **Celular na horizontal** (deitado). Foto em pé não encaixa no layout.
 - **Luz do dia.** Abra cortinas e persianas, acenda as luzes do ambiente.
   Evite fotografar contra a janela — o ambiente fica escuro.
 - **Ambiente arrumado.** Cama feita, mesa posta, sem objetos pessoais soltos,
@@ -67,6 +71,9 @@ necessárias.
 - **Uma foto por ambiente já basta**, mas tire três ou quatro de cada e escolha
   a melhor depois.
 - **Não use zoom digital.** Chegue mais perto em vez disso.
+- **Arquivos muito pesados deixam o site lento.** As fotos atuais têm cerca de
+  1600 pixels de lado e 100–300 KB cada. Se a foto do celular sair com 4 MB,
+  peça para reduzir antes de subir.
 
 ---
 
@@ -79,18 +86,8 @@ Fotografar idosos residentes exige consentimento formal — do próprio resident
 ou de quem responde legalmente por ele. Sem esse documento assinado, a foto não
 pode ir para o site.
 
-Fotos dos ambientes vazios resolvem bem e não têm essa restrição. É o caminho
-recomendado.
+As fotos atuais mostram apenas ambientes, sem pessoas — é o caminho recomendado
+e não tem essa restrição.
 
 Se quiser mostrar pessoas em atividade mais adiante, é possível — mas o
 consentimento precisa vir antes, e vale guardar os documentos.
-
----
-
-## Se uma foto não estiver disponível
-
-Não há problema em deixar um espaço vazio: o site continua funcionando e mostra
-um bloco discreto com o nome do arquivo. Mas antes de publicar o site, avise
-para que essa seção seja ajustada ou removida — um espaço tracejado no site
-publicado passa impressão de obra inacabada, justo para quem está decidindo onde
-confiar o cuidado de um familiar.

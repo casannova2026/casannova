@@ -1,66 +1,80 @@
 ---
 import { contato, whatsappCom } from '../data/site';
+import { heroImagem } from '../data/galeria';
+import Foto from './Foto.astro';
 import Icone from './Icone.astro';
-import MotivoPapoula from './MotivoPapoula.astro';
 
 /**
- * Hero text-forward, sem fotografia.
+ * Hero em duas colunas: texto e a foto do patio.
  *
- * Nao ha foto aprovada do residencial ainda. Um placeholder ocupando a primeira
- * dobra faria o site parecer quebrado justamente onde a familia forma a
- * primeira impressao. Tipografia + motivo botanico da marca entregam algo
- * acabado; quando a foto de fachada chegar, o bloco troca para a variante com
- * imagem sem mexer no resto da pagina.
+ * A foto entra com prioridade (sem lazy) porque e o maior elemento da primeira
+ * dobra — atrasa-la atrasaria a primeira impressao. No celular ela vai para
+ * baixo do texto: quem chega pelo telefone precisa ler a proposta antes de ver
+ * a casa.
+ *
+ * A papoula da marca decorava este bloco enquanto nao havia foto — era um
+ * substituto. Com a foto no lugar, ela nao cabe: em qualquer canto ou fica
+ * atras do texto ou e cortada pela imagem. Mudou para o bloco de CTA, que tem
+ * area livre de sobra (SecaoCTA.astro).
  */
 const zap = whatsappCom(
   'Olá! Gostaria de agendar uma visita ao Casannova e conhecer a estrutura.',
 );
 ---
 
-<section class="relative overflow-hidden border-b border-borda bg-verde-suave">
-  <!-- Decoração: sai de cena no celular, onde o espaço é do texto. -->
-  <MotivoPapoula
-    class="pointer-events-none absolute -right-6 bottom-0 hidden h-[26rem] w-auto text-verde opacity-70 lg:block"
-  />
-
-  <div class="container-site relative py-16 md:py-24">
-    <div class="max-w-2xl">
-      <p
-        class="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1.5 text-sm font-semibold tracking-wide text-verde-escuro uppercase"
-      >
-        Cuiabá — MT
-      </p>
-
-      <h1 class="mt-5 text-4xl font-semibold md:text-5xl lg:text-[3.4rem]">
-        Um lar com cuidado especializado,
-        <span class="text-verde">24 horas por dia</span>
-      </h1>
-
-      <p class="mt-6 max-w-xl text-lg text-suave md:text-xl">
-        O Casannova é uma extensão do lar do seu familiar: equipe
-        multiprofissional, enfermagem presente sem interrupção e uma rotina
-        pensada para o conforto e a autonomia do idoso.
-      </p>
-
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-        <a
-          href={zap}
-          target="_blank"
-          rel="noopener"
-          class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-xl bg-verde px-6 py-3 text-lg font-semibold text-white shadow-sm transition-colors hover:bg-verde-escuro"
+<section class="border-b border-borda bg-verde-suave">
+  <div class="container-site py-16 md:py-24">
+    <div
+      class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-14"
+    >
+      <div>
+        <p
+          class="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1.5 text-sm font-semibold tracking-wide text-verde-escuro uppercase"
         >
-          Agende uma visita
-          <Icone nome="seta" class="size-5" />
-        </a>
+          Cuiabá — MT
+        </p>
 
-        <a
-          href={`tel:${contato.telefoneLink}`}
-          class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-xl border-2 border-verde/25 bg-white px-6 py-3 text-lg font-semibold text-verde-escuro transition-colors hover:border-verde/50"
-        >
-          <Icone nome="telefone" class="size-5" />
-          {contato.telefone}
-        </a>
+        <h1 class="mt-5 text-4xl font-semibold md:text-5xl lg:text-[3.4rem]">
+          Um lar com cuidado especializado,
+          <span class="text-verde">24 horas por dia</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg text-suave md:text-xl">
+          O Casannova é uma extensão do lar do seu familiar: equipe
+          multiprofissional, enfermagem presente sem interrupção e uma rotina
+          pensada para o conforto e a autonomia do idoso.
+        </p>
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={zap}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-xl bg-verde px-6 py-3 text-lg font-semibold text-white shadow-sm transition-colors hover:bg-verde-escuro"
+          >
+            Agende uma visita
+            <Icone nome="seta" class="size-5" />
+          </a>
+
+          <a
+            href={`tel:${contato.telefoneLink}`}
+            class="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-xl border-2 border-verde/25 bg-white px-6 py-3 text-lg font-semibold text-verde-escuro transition-colors hover:border-verde/50"
+          >
+            <Icone nome="telefone" class="size-5" />
+            {contato.telefone}
+          </a>
+        </div>
       </div>
+
+      <Foto
+        src={heroImagem.src}
+        alt={heroImagem.alt}
+        largura={heroImagem.largura}
+        altura={heroImagem.altura}
+        prioridade={true}
+        arredondado={false}
+        class="overflow-hidden rounded-3xl shadow-lg"
+      />
     </div>
   </div>
 </section>

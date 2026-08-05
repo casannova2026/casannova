@@ -34,6 +34,7 @@ Site institucional do Casannova Residencial Geriátrico, em Cuiabá/MT. Este rep
 - **Formulário de contato não pode depender de backend próprio** (não há servidor). Usar serviço externo (Formspree, Web3Forms, ou similar) ou, mais simples e adequado ao público, **botão direto de WhatsApp**.
 - **Meta `noindex` da página atual deve ser removida** no site definitivo, senão o Google nunca indexa.
 - **Favicon não existe hoje** — criar um novo a partir do logo.
+- **JavaScript só como camada extra.** O site funcionava sem nenhum `<script>` e essa é a premissa a manter: o menu do celular é `<details>` puro, as animações são CSS. O carrossel de fotos e o visualizador ampliado (`CarrosselFotos.astro`, `Lightbox.astro`) são as únicas exceções, e são progressivos — sem JS o carrossel ainda rola com o dedo e as fotos continuam visíveis. Nada essencial (contato, navegação, conteúdo) pode depender de script.
 
 ## Identidade visual
 
@@ -109,7 +110,7 @@ Backup completo do site antigo em `Downloads\casannova-backup\` (fora deste repo
 | Cards de serviços | variado, baixo | 15 |
 | Logo | 260×60 | 1 |
 
-**Recomendação forte:** pedir fotos novas ao residencial antes de finalizar o design — o acervo serve como placeholder, não como base definitiva. Qualquer foto tirada com celular atual (2026) supera esses arquivos.
+**Resolvido em agosto/2026:** o residencial enviou 9 fotos profissionais, já tratadas e publicadas em `public/img/` (`hero.jpg` + `foto-01` a `foto-08`). O acervo antigo não é mais usado. As fotos novas misturam orientações (deitada, em pé, quadrada) — por isso a home usa carrossel de altura fixa e a página Estrutura usa mosaico em colunas: nenhuma foto é recortada. Ver `FOTOS.md` e `src/data/galeria.ts`.
 
 ## Estrutura de páginas sugerida
 

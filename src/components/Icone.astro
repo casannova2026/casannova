@@ -70,6 +70,11 @@ const tracos: Record<string, string> = {
     'M3 5h18v14H3V5Z M3 16l4.5-4.5 3.5 3.5 3-3L21 16 M15.5 9.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z',
   // Check
   check: 'M4 12.5 9 17.5 20 6.5',
+  // X — fechar o visualizador de foto
+  fechar: 'M6 6 18 18 M18 6 6 18',
+  // Lupa com mais — ampliar a foto
+  ampliar:
+    'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z M20.5 20.5 16 16 M11 8.5v5 M8.5 11h5',
 };
 
 const caminhos = (tracos[nome] ?? '').split(' M').filter(Boolean);

@@ -14,6 +14,9 @@ node_modules/
 .vscode/
 *.swp
 
+# originais das fotos, sem tratamento — o que vai publicado esta em public/img/
+FOTOS/
+
 # sistema
 .DS_Store
 Thumbs.db

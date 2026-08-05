@@ -4,13 +4,13 @@ import Hero from '../components/Hero.astro';
 import FaixaDiferenciais from '../components/FaixaDiferenciais.astro';
 import TituloSecao from '../components/TituloSecao.astro';
 import CardServico from '../components/CardServico.astro';
-import Galeria from '../components/Galeria.astro';
+import CarrosselFotos from '../components/CarrosselFotos.astro';
 import SecaoCTA from '../components/SecaoCTA.astro';
 import Icone from '../components/Icone.astro';
 import Depoimentos from '../components/Depoimentos.astro';
 import MapaLocalizacao from '../components/MapaLocalizacao.astro';
 import { servicosDestaque } from '../data/servicos';
-import { galeriaDestaque } from '../data/galeria';
+import { galeria } from '../data/galeria';
 import { site, endereco, mapaLink } from '../data/site';
 ---
 
@@ -109,11 +109,11 @@ import { site, endereco, mapaLink } from '../data/site';
     <TituloSecao
       chapeu="Estrutura"
       titulo="Conheça os ambientes"
-      texto="Quartos, áreas de convivência, espaços de fisioterapia e área externa."
+      texto="Quartos, refeitório, sala de fisioterapia, piscina e área externa. Arraste para o lado para ver todas as fotos — clique em uma delas para ampliar."
     />
 
     <div class="mt-10">
-      <Galeria itens={galeriaDestaque} />
+      <CarrosselFotos itens={galeria} />
     </div>
 
     <a
