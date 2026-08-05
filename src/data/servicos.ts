@@ -110,6 +110,7 @@ export const servicos: Servico[] = [
   },
   {
     titulo: 'Acompanhamento nutricional',
+    frequencia: '2x por semana',
     descricao:
       'Cardápio planejado com atenção à prevenção e ao controle de dislipidemia, hipertensão e diabetes.',
     icone: 'nutricao',
@@ -117,6 +118,14 @@ export const servicos: Servico[] = [
   },
 
   // ---------- Bem-estar e convivência ----------
+  {
+    titulo: 'Arteterapia',
+    frequencia: '5x por semana',
+    descricao:
+      'Expressão criativa como parte da rotina, trabalhando memória, coordenação e vínculo entre os residentes.',
+    icone: 'terapia',
+    categoria: 'bem-estar',
+  },
   {
     titulo: 'Atividades e eventos',
     descricao:
